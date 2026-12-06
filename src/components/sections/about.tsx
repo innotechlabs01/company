@@ -1,5 +1,4 @@
 import { CheckCircle2, Code2, ShieldCheck, Repeat } from "lucide-react";
-import Image from "next/image";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { getDictionary, t } from "@/i18n/dictionary";
 import { cn } from "@/lib/utils";
@@ -76,22 +75,40 @@ export function About({ locale }: AboutProps) {
     <section className="py-24 lg:py-28" id="sobre-mi">
       <div className="mx-auto container-x">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left: photo + intro */}
+          {/* Left: brand visual card + intro */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="relative">
-              <Image
-                src="/images/profile.jpg"
-                alt={t(dict, "about.photoAlt", "Anthony Rivera")}
-                fill
-                sizes="(max-width: 768px) 100vw, 30vw"
-                className="rounded-2xl object-cover border border-border/60 shadow-lg"
-                priority
+            <div className="relative rounded-2xl border border-slate-800 bg-[#080B12] p-7 sm:p-8 text-slate-100 shadow-lg overflow-hidden">
+              <div
+                className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#1688F8]/20 blur-3xl"
+                aria-hidden="true"
               />
-              <div className="absolute -right-4 -bottom-4 flex items-center gap-2 rounded-full border border-border bg-card p-2 shadow-lg">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                <span className="text-xs font-semibold text-foreground">
-                  {t(dict, "about.available", "Disponible para nuevos proyectos")}
-                </span>
+              <div
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:28px_28px]"
+                aria-hidden="true"
+              />
+              <div className="relative flex flex-col justify-between gap-8 min-h-[220px]">
+                <div className="flex items-center justify-between gap-3">
+                  <BrandLogo
+                    variant="monogram"
+                    mode="light"
+                    width={44}
+                    height={44}
+                    className="shrink-0"
+                    alt="Anthony Rivera"
+                  />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+                    {t(dict, "about.available", "Disponible para nuevos proyectos")}
+                  </span>
+                </div>
+                <div className="space-y-1.5">
+                  <p className="text-xl font-bold tracking-tight text-white">
+                    Anthony Rivera
+                  </p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-sky-300/90">
+                    Software Developer &amp; Technology Partner
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -160,7 +177,7 @@ export function About({ locale }: AboutProps) {
               })}
             </div>
 
-            <p className="text-sm text-muted-foreground leading-relaxed italic">
+            <div className="text-sm text-muted-foreground leading-relaxed italic">
               {t(
                 dict,
                 "about.body",
@@ -172,7 +189,7 @@ export function About({ locale }: AboutProps) {
                     {paragraph}
                   </p>
                 ))}
-            </p>
+            </div>
           </div>
         </div>
       </div>

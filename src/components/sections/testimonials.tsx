@@ -28,6 +28,7 @@ export default async function TestimonialsSection({
       .from("testimonials")
       .select("id, name, role, company, content, rating")
       .eq("language", locale)
+      .eq("approved", true)
       .order("created_at", { ascending: false })
       .limit(6);
 

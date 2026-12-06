@@ -1,6 +1,10 @@
 export const site = {
   name: "Anthony Rivera",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://anthonyrivera.dev",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://anthonyrivera.dev"),
   author: {
     name: "Anthony Rivera",
     role: "Software Developer & Technology Partner",

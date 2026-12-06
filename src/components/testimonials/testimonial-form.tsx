@@ -52,8 +52,10 @@ export function TestimonialForm({ locale }: { locale: Locale }) {
   const [rating, setRating] = useState<number>(5);
   const [hoveredRating, setHoveredRating] = useState<number | null>(null);
   const [content, setContent] = useState("");
+  const [honeypot, setHoneypot] = useState("");
 
   const activeRating = hoveredRating ?? rating;
+  const trimmedLength = content.trim().length;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,6 +70,7 @@ export function TestimonialForm({ locale }: { locale: Locale }) {
         rating,
         content,
         language: locale,
+        honeypot,
       });
 
       if (result.ok) {
@@ -116,6 +119,18 @@ export function TestimonialForm({ locale }: { locale: Locale }) {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Anti-spam honeypot field */}
+          <input
+            type="text"
+            name="website"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="t-name">
@@ -219,13 +234,29 @@ export function TestimonialForm({ locale }: { locale: Locale }) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="t-content">
-              {isEn ? "Your testimonial *" : "Tu testimonio *"}
-            </Label>
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="t-content">
+                {isEn ? "Your testimonial *" : "Tu testimonio *"}
+              </Label>
+              <span
+                className={`font-mono text-xs ${
+                  trimmedLength > 0 && trimmedLength < 20
+                    ? "text-amber-500"
+                    : "text-muted-foreground"
+                }`}
+              >
+                {trimmedLength < 20
+                  ? isEn
+                    ? `${trimmedLength}/20 min`
+                    : `${trimmedLength}/20 mín.`
+                  : `${trimmedLength}/1500`}
+              </span>
+            </div>
             <Textarea
               id="t-content"
               required
               minLength={20}
+              maxLength={1500}
               rows={5}
               value={content}
               onChange={(e) => setContent(e.target.value)}

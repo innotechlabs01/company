@@ -36,7 +36,10 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(site.url),
-    title: m.title,
+    title: {
+      default: m.title,
+      template: `%s · ${SITE_NAME}`,
+    },
     description: m.description,
     alternates: {
       canonical: `${site.url}/${locale}`,
@@ -55,7 +58,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: `/images/og-${locale}.svg`,
+          url: `/images/og-${locale}.png`,
           width: 1200,
           height: 630,
           alt: SITE_NAME,
@@ -66,7 +69,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: m.title,
       description: m.description,
-      images: [`/images/og-${locale}.svg`],
+      images: [`/images/og-${locale}.png`],
     },
   };
 }

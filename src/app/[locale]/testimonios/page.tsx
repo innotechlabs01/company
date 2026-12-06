@@ -71,6 +71,7 @@ export default async function TestimonialsPage({
     .from("testimonials")
     .select("*")
     .eq("language", locale)
+    .eq("approved", true)
     .order("created_at", { ascending: false });
 
   if (error || !testimonials?.length) {
@@ -90,8 +91,16 @@ export default async function TestimonialsPage({
 
         <section className="px-4 pb-24 lg:pb-32">
           <div className="mx-auto max-w-7xl">
-            <div className="text-center py-12 text-muted-foreground">
-              {t(dict, "testimonials.noTestimonials", "No hay testimonios disponibles aún.")}
+            <div className="text-center py-12 space-y-5">
+              <p className="text-muted-foreground">
+                {t(dict, "testimonials.noTestimonials", "No hay testimonios disponibles aún.")}
+              </p>
+              <Link
+                href={`/${locale}/testimonios/enviar`}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground hover:border-primary/40 hover:bg-muted/60 transition-colors"
+              >
+                {locale === "en" ? "Leave a testimonial" : "Dejar un testimonio"}
+              </Link>
             </div>
           </div>
         </section>
