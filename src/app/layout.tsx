@@ -15,10 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    template: "%s · Anthony Rivera",
-    default: "Anthony Rivera — Desarrollo de software a medida",
-  },
+  title: "Anthony Rivera — Desarrollo de software a medida",
   icons: [{ url: "/favicon.svg" }],
 };
 
