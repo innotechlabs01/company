@@ -43,6 +43,7 @@ export async function submitTestimonial(
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   // Silent reject for bots filling the hidden honeypot field
   if (input.honeypot && input.honeypot.trim().length > 0) {
+    console.warn("Testimonial submission ignored: honeypot field was populated.");
     return { ok: true };
   }
 

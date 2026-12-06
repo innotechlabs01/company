@@ -119,17 +119,16 @@ export function TestimonialForm({ locale }: { locale: Locale }) {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Anti-spam honeypot field */}
+          {/* Anti-spam honeypot field (non-semantic name + new-password to prevent browser autofill) */}
           <input
-            id="t-website"
+            id="t-hp-check"
             type="text"
-            name="website"
+            name="hp_check"
             value={honeypot}
             onChange={(e) => setHoneypot(e.target.value)}
             tabIndex={-1}
-            autoComplete="off"
+            autoComplete="new-password"
             aria-hidden="true"
-            aria-label="Website"
             className="hidden"
           />
 
