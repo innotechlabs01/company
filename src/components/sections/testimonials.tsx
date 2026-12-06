@@ -24,13 +24,17 @@ export default async function TestimonialsSection({
   let items: DisplayTestimonial[] = [];
 
   if (supabase) {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("testimonials")
       .select("id, name, role, company, content, rating")
       .eq("language", locale)
       .eq("approved", true)
       .order("created_at", { ascending: false })
       .limit(6);
+
+    if (error) {
+      console.error("Error fetching testimonials:", error);
+    }
 
     if (data && data.length > 0) {
       items = data.map((row) => ({

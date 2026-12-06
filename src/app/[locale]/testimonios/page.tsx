@@ -18,9 +18,7 @@ const testimoniosMeta: Record<Locale, { title: string; description: string }> = 
   },
 };
 
-export const generateStaticParams = () => {
-  return [{ locale: "es" }, { locale: "en" }];
-};
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

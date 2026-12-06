@@ -121,6 +121,7 @@ export function TestimonialForm({ locale }: { locale: Locale }) {
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Anti-spam honeypot field */}
           <input
+            id="t-website"
             type="text"
             name="website"
             value={honeypot}
@@ -128,6 +129,7 @@ export function TestimonialForm({ locale }: { locale: Locale }) {
             tabIndex={-1}
             autoComplete="off"
             aria-hidden="true"
+            aria-label="Website"
             className="hidden"
           />
 
@@ -197,12 +199,21 @@ export function TestimonialForm({ locale }: { locale: Locale }) {
 
           {/* Star rating */}
           <div className="space-y-2">
-            <Label>{isEn ? "Overall rating *" : "Calificación general *"}</Label>
+            <span
+              id="t-rating-label"
+              className="block text-sm font-medium leading-none"
+            >
+              {isEn ? "Overall rating *" : "Calificación general *"}
+            </span>
             <div
               className="flex items-center gap-3 rounded-lg border border-input bg-background px-3.5 py-2.5"
               onMouseLeave={() => setHoveredRating(null)}
             >
-              <div className="flex items-center gap-1" role="radiogroup" aria-label={isEn ? "Rating" : "Calificación"}>
+              <div
+                className="flex items-center gap-1"
+                role="radiogroup"
+                aria-labelledby="t-rating-label"
+              >
                 {[1, 2, 3, 4, 5].map((star) => {
                   const filled = star <= activeRating;
                   return (
